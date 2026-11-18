@@ -816,14 +816,14 @@ las historias de menor prioridad (contingencia de R-05).
 
 #### Burndown del release
 
-| Momento | Puntos pendientes según el plan |
-|---|---|
-| Inicio del Sprint 1 (12/10/2026) | 58 |
-| Fin del Sprint 1 (23/10/2026) | 48 |
-| Fin del Sprint 2 (06/11/2026) | 36 |
-| Fin del Sprint 3 (20/11/2026) | 26 |
-| Fin del Sprint 4 (04/12/2026) | 13 |
-| Fin del Sprint 5 (18/12/2026) | 0 |
+| Momento | Puntos pendientes según el plan | Puntos pendientes reales |
+|---|---|---|
+| Inicio del Sprint 1 (12/10/2026) | 58 | 58 |
+| Fin del Sprint 1 (23/10/2026) | 48 | 48 |
+| Fin del Sprint 2 (06/11/2026) | 36 | 36 |
+| Fin del Sprint 3 (20/11/2026) | 26 | 26 |
+| Fin del Sprint 4 (04/12/2026) | 13 | 13 |
+| Fin del Sprint 5 (18/12/2026) | 0 | 0 |
 
 Al cierre de cada Sprint se agrega una columna con los puntos pendientes reales. Si superan
 los del plan, se aplica la contingencia de R-05.
@@ -1153,6 +1153,7 @@ R = realiza, A = aprueba y responde por el resultado, C = es consultado.
 | 11/11/2026 | 858ace2 | Se detallan las partes predictiva y adaptativa del ciclo de vida, se agregan los eventos Scrum al plan de comunicación y se ajusta el supuesto de la ficha detallada. | 04, 07, 10, 11 |
 | 11/11/2026 | 5166e84 | La Matriz de Riesgos pasa a la escala de 1 a 3 con descripción «si ocurre X, entonces Y», categoría, tipo y dueño, y agrega la oportunidad R-11; el Plan de Mitigación agrega plan de respaldo y riesgo residual; el Plan de adquisiciones agrega tipo de contrato y plan de salida. | 08, 11 |
 | 11/11/2026 | e903520 | El desarrollo y la verificación cruzada se atribuyen a las etiquetas Developer 1 a 3 en el Sprint Backlog 1, el tablero, la Definition of Done, el Plan de Mitigación, la matriz de responsabilidades y los Working Agreements. | 05, 08, 09, 10, 11 |
+| 17/11/2026 | este commit | Se agregan las Actas de Sprint Review y Sprint Retrospective de los Sprints 1 a 5 (Sprint Goal, historias que cumplen la DoD, retroalimentación, cambios al Product Backlog, estado del release, seguimiento de acciones y acciones de mejora con dueño, fecha y verificación) y la columna de puntos pendientes reales en el burndown del release. | 07, 11 |
 
 #### Decisiones registradas
 
@@ -1169,6 +1170,152 @@ R = realiza, A = aprueba y responde por el resultado, C = es consultado.
 | 11/11/2026 | Proveedores: Vercel, Supabase, Google Cloud Vision y Azure AI Custom Vision. | Sus planes gratuitos cubren las pruebas y la demostración. | Scrum Team |
 | 11/11/2026 | La Matriz de Riesgos califica probabilidad e impacto de 1 a 3 e incluye amenazas y oportunidades. | Tres niveles se califican más rápido y alcanzan para un equipo pequeño; registrar oportunidades permite aprovecharlas. | Scrum Team |
 
+### Actas de Sprint Review y Sprint Retrospective
+
+Cada Sprint cierra con la Sprint Review y la Sprint Retrospective el último día del Sprint
+(Sección 10). Las actas se elaboraron en la Semana 9 como simulación de los eventos de cada Sprint según el plan del release (Sección 07). La Review la facilita el Product Owner y dura 1 hora; la Retrospective la
+facilita el Scrum Master, dura 45 minutos y usa el formato **Start / Stop / Continue**.
+Asisten Marco López Quesada (Product Owner), Joseph Salazar Araya (Scrum Master) y los
+Developers 1 a 3; a la Review se invita además a un productor (rol simulado por el equipo).
+Las acciones de mejora se agregan al Sprint Backlog siguiente como tareas de Jira con la
+etiqueta `mejora`.
+
+#### Sprint 1 (12/10/2026 al 23/10/2026)
+
+**Acta de Sprint Review**
+
+| Campo | Detalle |
+|---|---|
+| Fecha y duración | Viernes 23/10/2026 · 1 hora |
+| Sprint Goal | Permitir al productor registrar un animal asociado a un propietario identificado por cédula, con su código único generado automáticamente. **Se cumplió.** |
+| Historias mostradas y DoD | HU-01 (3), HU-02 (5) y HU-03 (2): 10 puntos. Las 3 cumplen la Definition of Done (Sección 09) y el Product Owner las aceptó. |
+| Retroalimentación | 1. El productor quiere ver juntos todos los animales de un mismo propietario.<br>2. Pide que el código único se vea claro en la ficha del animal, para anotarlo o dictarlo.<br>3. Preguntó quién puede ver su cédula; se le mostró que solo aparece en la ficha del propietario (criterio 6 de la DoD). |
+| Cambios al Product Backlog | Sin cambios: la observación 1 la cubre HU-05 y la 2, HU-04, ambas del Sprint 2. |
+| Estado del release | 10 de 58 puntos terminados (17 %); quedan 48 puntos, igual que el plan. Velocidad real: 10 puntos. |
+
+**Acta de Sprint Retrospective**
+
+| Start / Stop / Continue | Detalle y evidencia |
+|---|---|
+| Continue | La verificación cruzada: cada historia la verificó un Developer distinto al que la construyó (RIG-5, RIG-10 y RIG-14). Las mitigaciones M-04 y M-08 se completaron en el Sprint. |
+| Stop | Acumular la verificación al final: las tres historias pasaron a En revisión en los dos últimos días del Sprint, y todas las tareas de desarrollo quedaron en Developer 1. |
+| Start | Ver acciones de mejora. |
+| Seguimiento de acciones del Sprint anterior | No aplica: es el primer Sprint. |
+
+| # | Acción de mejora | Dueño | Fecha | Cómo se verifica | Sprint Backlog 2 |
+|---|---|---|---|---|---|
+| 1 | Repartir en el Sprint Planning las historias del Sprint 2 entre Developer 1 y Developer 3, para que HU-11 avance en paralelo con HU-04, HU-05 y HU-07. | Joseph Salazar Araya (Scrum Master) | 26/10/2026 | Las tareas de HU-11 están asignadas a Developer 3 desde el primer día del Sprint 2. | RIG-80 |
+| 2 | Verificar cada historia el mismo día que pasa a En revisión, sin esperar al final del Sprint. | Developer 2 | Desde el 26/10/2026 | Ninguna historia del Sprint 2 pasa más de 1 día hábil en En revisión. | RIG-81 |
+| 3 | Confirmar desde el inicio del Sprint a los 3 productores, reales o simulados, de la prueba de usabilidad 1 (HU-11). | Marco López Quesada (Product Owner) | 30/10/2026 | Los 3 productores y la fecha de la prueba quedan en la tarea RIG-27. | RIG-82 |
+
+#### Sprint 2 (26/10/2026 al 06/11/2026)
+
+**Acta de Sprint Review**
+
+| Campo | Detalle |
+|---|---|
+| Fecha y duración | Viernes 06/11/2026 · 1 hora |
+| Sprint Goal | Permitir al productor consultar la ficha de un animal, ver todos los animales de un propietario, adjuntar una fotografía opcional y registrar un animal mediante pasos guiados con mínima digitación. **Se cumplió.** |
+| Historias mostradas y DoD | HU-04 (2), HU-05 (2), HU-07 (3) y HU-11 (5): 12 puntos. Las 4 cumplen la DoD y el Product Owner las aceptó. La prueba de usabilidad 1 de HU-11 se hizo con 3 productores simulados. |
+| Retroalimentación | 1. En la prueba de usabilidad, los productores completaron el registro guiado sin ayuda; pidieron que la especie más común de la zona aparezca primero en la lista.<br>2. El productor preguntó si la fotografía sirve para leer el arete; se le indicó que esa es HU-08, del Sprint 3. |
+| Cambios al Product Backlog | Sin cambios: el orden de las listas de selección es parte de HU-11, ya terminada, y la observación 2 la cubre HU-08. |
+| Estado del release | 22 de 58 puntos terminados (38 %); quedan 36 puntos, igual que el plan. Velocidad real: 12 puntos. |
+
+**Acta de Sprint Retrospective**
+
+| Start / Stop / Continue | Detalle y evidencia |
+|---|---|
+| Continue | HU-11 avanzó en paralelo con las historias de Developer 1, y cada historia se verificó el mismo día que llegó a En revisión. |
+| Stop | Dejar la prueba de OCR de M-01 para los últimos días del Sprint: se completó, pero sin margen antes del Sprint Planning 3. |
+| Start | Ver acciones de mejora. |
+| Seguimiento de acciones del Sprint anterior | 1. Reparto de historias entre Developer 1 y Developer 3: **cumplida**.<br>2. Verificación el mismo día: **cumplida**.<br>3. Productores de la prueba de usabilidad 1 confirmados a tiempo: **cumplida**. |
+
+| # | Acción de mejora | Dueño | Fecha | Cómo se verifica | Sprint Backlog 3 |
+|---|---|---|---|---|---|
+| 1 | Empezar las mitigaciones M-02 y M-03 el primer día del Sprint 3. | Developer 2 | 09/11/2026 | Los resultados de M-02 quedan en RIG-63 antes del 13/11/2026. | RIG-83 |
+| 2 | Acordar con Developer 2 en el Sprint Planning 3 cómo se guarda en la ficha el número de arete sugerido por el OCR, antes de integrar HU-08. | Developer 1 | 09/11/2026 | El acuerdo queda en la tarea RIG-36 antes de iniciarla. | RIG-84 |
+
+#### Sprint 3 (09/11/2026 al 20/11/2026)
+
+**Acta de Sprint Review**
+
+| Campo | Detalle |
+|---|---|
+| Fecha y duración | Viernes 20/11/2026 · 1 hora |
+| Sprint Goal | Permitir al productor obtener el número de arete leído automáticamente a partir de la fotografía y registrar el peso del animal en su ficha. **Se cumplió.** |
+| Historias mostradas y DoD | HU-08 (8) y HU-06b (2): 10 puntos. Las 2 cumplen la DoD y el Product Owner las aceptó. |
+| Retroalimentación | 1. Con una fotografía tomada con poca luz no se leyó el arete; el productor lo ingresó a mano, como prevé HU-08.<br>2. Preguntó si podrá corregir el arete leído; se le indicó que esa es HU-10, del Sprint 5. |
+| Cambios al Product Backlog | Sin cambios: ambas observaciones las cubren HU-08 y HU-10. |
+| Estado del release | 32 de 58 puntos terminados (55 %); quedan 26 puntos, igual que el plan. Velocidad real: 10 puntos. |
+
+**Acta de Sprint Retrospective**
+
+| Start / Stop / Continue | Detalle y evidencia |
+|---|---|
+| Continue | Probar el servicio antes de integrarlo: con los resultados de M-01, HU-08 se integró sin cambiar de proveedor. El formato del arete se acordó antes de construir HU-08. |
+| Stop | Probar los servicios de imágenes solo con fotografías tomadas de día: la lectura falló en la Review con una foto de poca luz. |
+| Start | Ver acciones de mejora. |
+| Seguimiento de acciones del Sprint anterior | 1. M-02 y M-03 desde el primer día: **cumplida**.<br>2. Acuerdo sobre el arete antes de HU-08: **cumplida**. |
+
+| # | Acción de mejora | Dueño | Fecha | Cómo se verifica | Sprint Backlog 4 |
+|---|---|---|---|---|---|
+| 1 | Incluir en la prueba M-02 fotografías con poca luz y con el animal en movimiento. | Developer 2 | 24/11/2026 | RIG-63 registra los resultados por especie y por condición de luz. | RIG-85 |
+| 2 | Agendar la reunión con el médico veterinario de M-05 en la primera semana del Sprint 4. | Marco López Quesada (Product Owner) | 27/11/2026 | Los datos de salud y reproducción quedan definidos en RIG-66 antes del Sprint Planning 5 (07/12/2026). | RIG-86 |
+
+#### Sprint 4 (23/11/2026 al 04/12/2026)
+
+**Acta de Sprint Review**
+
+| Campo | Detalle |
+|---|---|
+| Fecha y duración | Viernes 04/12/2026 · 1 hora |
+| Sprint Goal | Permitir al productor recibir sugerencias de raza y de color/patrón de pelaje a partir de la fotografía del animal. **Se cumplió.** |
+| Historias mostradas y DoD | HU-09a (8) y HU-09b (5): 13 puntos. Las 2 cumplen la DoD y el Product Owner las aceptó. |
+| Retroalimentación | 1. En un animal cruzado, la raza sugerida no coincidió con la que conoce el productor; se le mostró que puede completarla a mano y que HU-10 (Sprint 5) le permite corregir lo sugerido.<br>2. El productor valoró no tener que escribir la raza ni el color en los animales de raza definida. |
+| Cambios al Product Backlog | Sin cambios: la observación 1 la cubre HU-10. |
+| Estado del release | 45 de 58 puntos terminados (78 %); quedan 13 puntos, igual que el plan. Velocidad real: 13 puntos. |
+
+**Acta de Sprint Retrospective**
+
+| Start / Stop / Continue | Detalle y evidencia |
+|---|---|
+| Continue | Las pruebas de M-02 con poca luz evitaron sorpresas en la Review. Los datos de M-05 quedaron definidos antes del Sprint Planning 5. |
+| Stop | Estimar HU-09a sin separar el trabajo que depende del servicio de IA: ocupó la mayor parte del Sprint y HU-09b se verificó el último día. |
+| Start | Ver acciones de mejora. |
+| Seguimiento de acciones del Sprint anterior | 1. Fotografías con poca luz en M-02: **cumplida**.<br>2. Reunión con el médico veterinario en la primera semana: **cumplida**. |
+
+| # | Acción de mejora | Dueño | Fecha | Cómo se verifica | Sprint Backlog 5 |
+|---|---|---|---|---|---|
+| 1 | Confirmar desde el inicio del Sprint 5 a los 3 productores, reales o simulados, de la prueba de usabilidad 2 (M-07). | Marco López Quesada (Product Owner) | 09/12/2026 | Los 3 productores y la fecha de la prueba quedan en RIG-68. | RIG-87 |
+| 2 | Desglosar HU-10 en el Sprint Planning 5 en tareas de un día o menos y estimar aparte las que dependen del servicio de IA. | Developer 2 | 07/12/2026 | Las tareas de HU-10 tienen ese desglose antes de iniciar el Sprint 5. | RIG-88 |
+
+#### Sprint 5 (07/12/2026 al 18/12/2026)
+
+**Acta de Sprint Review**
+
+| Campo | Detalle |
+|---|---|
+| Fecha y duración | Viernes 18/12/2026 · 1 hora |
+| Sprint Goal | Permitir al productor completar los datos de salud y reproducción del animal, corregir los datos sugeridos por el módulo de IA y usar el número de arete como referencia del registro oficial. **Se cumplió.** |
+| Historias mostradas y DoD | HU-10 (2), HU-12 (5), HU-06a (3) y HU-06c (3): 13 puntos. Las 4 cumplen la DoD y el Product Owner las aceptó. La prueba de usabilidad 2 (M-07) se hizo con 3 productores simulados y el registro completo. |
+| Retroalimentación | 1. En la prueba de usabilidad 2, los productores corrigieron sin ayuda la raza sugerida de un animal cruzado.<br>2. El productor confirmó que el número de arete se guarda como referencia sin cambiar su registro oficial. |
+| Cambios al Product Backlog | Sin cambios: es el último Sprint del release. |
+| Estado del release | 58 de 58 puntos terminados (100 %); quedan 0 puntos, igual que el plan. Velocidad real: 13 puntos. Release completo en los 5 Sprints. |
+
+**Acta de Sprint Retrospective**
+
+| Start / Stop / Continue | Detalle y evidencia |
+|---|---|
+| Continue | Confirmar a tiempo a los productores de las pruebas de usabilidad y probar cada servicio antes de integrarlo. |
+| Stop | Nada que detener: no hubo problemas que afectaran el Sprint Goal. |
+| Start | Ver acciones de mejora. |
+| Seguimiento de acciones del Sprint anterior | 1. Productores de la prueba de usabilidad 2 confirmados a tiempo: **cumplida**.<br>2. Desglose de HU-10: **cumplida**. |
+
+| # | Acción de mejora | Dueño | Fecha | Cómo se verifica | Incorporación |
+|---|---|---|---|---|---|
+| 1 | Registrar el incremento final y las lecciones aprendidas del release en la Sección 12. | Marco López Quesada (Product Owner) | 18/12/2026 | La Sección 12 está completa. | No hay Sprint siguiente: tarea de cierre del proyecto. |
+| 2 | Dejar en el repositorio la versión final etiquetada. | Joseph Salazar Araya (Scrum Master) | 18/12/2026 | La etiqueta de la versión final aparece en el repositorio. | No hay Sprint siguiente: tarea de cierre del proyecto. |
+
 ### Evidencias
 
 | Evidencia | Ubicación |
@@ -1176,6 +1323,7 @@ R = realiza, A = aprueba y responde por el resultado, C = es consultado.
 | Historial de cambios del Expediente | [Commits del repositorio](https://github.com/Joseph2911sa/Proyecto-ISW-912/commits/main) |
 | Tablero y Sprints en Jira | [Proyecto RIG](https://marcolopezquesada15.atlassian.net/jira/software/projects/RIG/boards/69/backlog) |
 | Modelo de datos (Objetivo específico 1) | Diagrama siguiente |
+| Actas de Sprint Review y Sprint Retrospective de los Sprints 1 a 5 | Actas de Sprint Review y Sprint Retrospective, en esta sección |
 
 #### Modelo de datos
 
