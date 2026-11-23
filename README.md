@@ -386,16 +386,16 @@ pelaje a partir de la fotografía del animal.
 
 #### Sprint 5 (07/12/2026 al 18/12/2026)
 
-**Sprint Goal:** Permitir al productor completar los datos de salud y reproducción del
-animal, corregir los datos sugeridos por el módulo de IA y usar el número de arete como
-referencia del registro oficial.
+**Sprint Goal:** Permitir al productor completar los datos de salud del animal, recibir un
+aviso cuando la fotografía tiene poca luz, corregir los datos sugeridos por el módulo de IA y
+usar el número de arete como referencia del registro oficial.
 
 | Historia | Plan de entrega |
 |---|---|
 | HU-10 | Mostrar como editables los datos sugeridos por el módulo de IA y guardar el valor corregido o confirmado. |
 | HU-12 | Guardar el número de arete como referencia de la ficha y registrar si el productor indica que el animal ya está registrado oficialmente, sin duplicar ni modificar el registro oficial. |
 | HU-06a | Definir los datos de salud, guardarlos en la ficha y mostrarlos junto con los datos básicos del animal. |
-| HU-06c | Definir los datos de reproducción, guardarlos en la ficha y mostrarlos junto con los datos básicos del animal. |
+| HU-13 | Revisar el brillo y el enfoque de la fotografía antes de leer el arete y ofrecer tomarla de nuevo cuando tiene poca luz. Entra por la solicitud de cambio CR-01 en lugar de HU-06c, que vuelve al Product Backlog (Sección 11). |
 
 **Acciones de mitigación (Sección 08):**
 
@@ -422,7 +422,8 @@ Sprints registrados en Jira:
 | Sprint 2 | 26/10/2026 al 06/11/2026 | HU-04, HU-05, HU-07, HU-11 | RIG-15, RIG-29, RIG-19, RIG-24 |
 | Sprint 3 | 09/11/2026 al 20/11/2026 | HU-08, HU-06b | RIG-33, RIG-72 |
 | Sprint 4 | 23/11/2026 al 04/12/2026 | HU-09a, HU-09b | RIG-39, RIG-44 |
-| Sprint 5 | 07/12/2026 al 18/12/2026 | HU-10, HU-12, HU-06a, HU-06c | RIG-53, RIG-57, RIG-48, RIG-76 |
+| Sprint 5 | 07/12/2026 al 18/12/2026 | HU-10, HU-12, HU-06a, HU-13 | RIG-53, RIG-57, RIG-48, RIG-89 |
+| Product Backlog (release 2) | Sin Sprint | HU-06c, HU-14 | RIG-76, RIG-90 |
 
 Cada historia de usuario es una *Historia* de Jira que lleva su enunciado, sus criterios de
 aceptación, su estimación en puntos, su prioridad, su línea de trabajo (etiqueta) y sus
@@ -430,7 +431,8 @@ dependencias, registradas como vínculos *bloquea / está bloqueada por*. Cada h
 convierte en **tareas (subtareas de Jira)** asignadas al integrante del Scrum Team que las
 desarrolla; la última tarea de cada historia es *Verificar criterios de aceptación y
 Definition of Done* y se asigna a un Developer que no construyó la historia. Las acciones de
-mitigación de la Sección 08 se registran como tareas con la etiqueta `riesgo`.
+mitigación de la Sección 08 se registran como tareas con la etiqueta `riesgo`, y las historias que
+vienen de una solicitud de cambio llevan la etiqueta `cambio` (Sección 11).
 
 | Columna | Significado | Límite WIP | Justificación |
 |---|---|---|---|
@@ -472,7 +474,7 @@ historia en Jira.
 | Interfaz guiada para productores con baja alfabetización digital | Inicio de sesión, gestión de usuarios y funcionamiento completamente sin conexión |
 
 **Alcance del proyecto:** el trabajo necesario para lograr el producto: las 15 historias del
-Product Backlog, las acciones de mitigación M-01 a M-10, dos pruebas de usabilidad con
+release (HU-13 entró y HU-06c salió por la solicitud de cambio CR-01, Sección 11), las acciones de mitigación M-01 a M-10, dos pruebas de usabilidad con
 productores y el Expediente del Proyecto.
 
 ### Product Backlog priorizado
@@ -497,8 +499,15 @@ La estimación se expresa en puntos de historia (secuencia de Fibonacci).
 | 11 | HU-09b | Sugerencia de color/patrón de pelaje | Media | 5 | 4 | 2 |
 | 12 | HU-10 | Corrección manual de lo sugerido por la IA | Media | 2 | 5 | 2 |
 | 13 | HU-12 | Arete como referencia del registro oficial | Media | 5 | 5 | 1 y 2 |
-| 14 | HU-06a | Datos de salud en la ficha del animal | Baja | 3 | 5 | 1 |
-| 15 | HU-06c | Datos de reproducción en la ficha del animal | Baja | 3 | 5 | 1 |
+| 14 | HU-13 | Aviso de fotografía con poca luz antes de leer el arete | Media | 2 | 5 | 2 |
+| 15 | HU-06a | Datos de salud en la ficha del animal | Baja | 3 | 5 | 1 |
+
+Historias que quedan en el Product Backlog para un release 2, sin Sprint asignado:
+
+| Orden | ID | Historia | Prioridad | Estimación (puntos) | Origen |
+|---|---|---|---|---|---|
+| 16 | HU-06c | Datos de reproducción en la ficha del animal | Baja | 3 | Sale del Sprint 5 por CR-01 |
+| 17 | HU-14 | Exportar la lista de animales de un propietario | Baja | 5 | CR-02, diferida |
 
 ### Criterios de aceptación
 
@@ -596,7 +605,7 @@ La estimación se expresa en puntos de historia (secuencia de Fibonacci).
 | Criterios de aceptación | 1. *Dado que* el animal está registrado, *cuando* el productor completa datos de reproducción y guarda, *entonces* la ficha conserva esos datos.<br>2. *Dado que* la ficha tiene datos de reproducción, *cuando* el productor la consulta, *entonces* el sistema los muestra junto con los datos básicos del animal. |
 | Prioridad | Baja |
 | Estimación | 3 puntos |
-| Notas | Depende de HU-02. Proviene de la división de HU-06. Los datos concretos de reproducción se definen con un médico veterinario (M-05). |
+| Notas | Depende de HU-02. Proviene de la división de HU-06. Los datos concretos de reproducción se definen con un médico veterinario (M-05). Por CR-01 sale del Sprint 5 y queda en el Product Backlog para un release 2. |
 
 #### HU-07 — Fotografía opcional del animal
 
@@ -682,6 +691,30 @@ La estimación se expresa en puntos de historia (secuencia de Fibonacci).
 | Estimación | 5 puntos |
 | Notas | Depende de HU-02 y HU-08. |
 
+#### HU-13 — Aviso de fotografía con poca luz antes de leer el arete
+
+| Campo | Detalle |
+|---|---|
+| Como | Productor |
+| Quiero | Que la plataforma me avise cuando la fotografía tiene poca luz o está desenfocada antes de leer el arete |
+| Para | Tomarla de nuevo y no tener que digitar el número |
+| Criterios de aceptación | 1. *Dado que* el productor toma una fotografía con poca luz o desenfocada, *cuando* la plataforma la revisa antes de leer el arete, *entonces* muestra un aviso y le ofrece tomarla de nuevo.<br>2. *Dado que* el productor decide continuar con esa fotografía, *cuando* confirma, *entonces* la plataforma intenta la lectura y, si no detecta el arete, permite ingresarlo manualmente (criterio 2 de HU-08). |
+| Prioridad | Media |
+| Estimación | 2 puntos |
+| Notas | Depende de HU-08. Viene de la solicitud de cambio CR-01 (Sección 11). |
+
+#### HU-14 — Exportar la lista de animales de un propietario
+
+| Campo | Detalle |
+|---|---|
+| Como | Productor |
+| Quiero | Exportar a PDF la lista de animales de un propietario |
+| Para | Presentarla en la cooperativa |
+| Criterios de aceptación | 1. *Dado que* un propietario tiene animales registrados, *cuando* el productor pide exportar su lista, *entonces* la plataforma genera un PDF con el código único, la especie y el número de arete de cada animal.<br>2. *Dado que* se genera el archivo, *cuando* se revisa su contenido, *entonces* la cédula del propietario aparece enmascarada. |
+| Prioridad | Baja |
+| Estimación | 5 puntos |
+| Notas | Depende de HU-05. Viene de la solicitud de cambio CR-02, diferida al release 2 (Sección 11). |
+
 ---
 
 ## Sección 07 — Planificación temporal, estimaciones y costos
@@ -732,7 +765,7 @@ cada historia se compara con ella.
 | HU-05 | Varios animales por propietario | 2 | Media | HU-01, HU-02 | La asociación entre animal y propietario ya existe desde HU-02; se agrega la lista de animales del propietario. |
 | HU-06a | Datos de salud en la ficha del animal | 3 | Baja | HU-02 | Igual que HU-01: un grupo de datos que se guarda y se muestra, con incertidumbre sobre los datos concretos de salud, que se definen con un médico veterinario. |
 | HU-06b | Datos de peso en la ficha del animal | 2 | Media | HU-02 | Menor que HU-06a: un solo dato conocido, el peso, sin incertidumbre sobre qué registrar. |
-| HU-06c | Datos de reproducción en la ficha del animal | 3 | Baja | HU-02 | Igual que HU-06a: un grupo de datos con incertidumbre sobre los datos concretos de reproducción. |
+| HU-06c | Datos de reproducción en la ficha del animal (release 2) | 3 | Baja | HU-02 | Igual que HU-06a: un grupo de datos con incertidumbre sobre los datos concretos de reproducción. |
 | HU-07 | Fotografía opcional del animal | 3 | Alta | HU-02 | Similar a HU-01: además de guardar, maneja la carga y el almacenamiento de imágenes, algo nuevo para el equipo. |
 | HU-08 | Lectura del número de arete (OCR) | 8 | Alta | HU-07 | Integra un servicio de OCR desconocido para el equipo, depende de la calidad de la fotografía y debe manejar el caso en que el arete no se lee. |
 | HU-09a | Sugerencia de raza | 8 | Media | HU-07 | Integra por primera vez un servicio de IA desconocido para el equipo y debe reconocer razas de varias especies. |
@@ -740,17 +773,21 @@ cada historia se compara con ella.
 | HU-10 | Corrección manual de lo sugerido por la IA | 2 | Media | HU-08, HU-09a, HU-09b | Los campos sugeridos se muestran editables antes de guardar; reutiliza el registro existente. |
 | HU-11 | Registro guiado con mínima digitación | 5 | Alta | HU-02 | Reorganiza todo el registro en pasos y listas de selección, y requiere ajustes después de validar con productores. |
 | HU-12 | Arete como referencia del registro oficial | 5 | Media | HU-02, HU-08 | Guarda el arete como referencia y registra si el productor indica que el animal está registrado oficialmente, sin duplicar ni modificar el registro oficial; hay incertidumbre en el formato del arete que usa Trazar-Agro. |
+| HU-13 | Aviso de fotografía con poca luz antes de leer el arete | 2 | Media | HU-08 | Igual que HU-06b: una sola revisión conocida (brillo y enfoque) antes de llamar al OCR; reutiliza la fotografía de HU-07 y el ingreso manual de HU-08, sin servicio nuevo. |
+| HU-14 | Exportar la lista de animales de un propietario (release 2) | 5 | Baja | HU-05 | Mayor que HU-01: agrega un formato de archivo nuevo para el equipo y debe enmascarar la cédula en un documento que sale de la plataforma. |
 
-**Total del Product Backlog:** 58 puntos.
+**Total del Product Backlog:** 65 puntos. **Release actual:** 57 puntos (58 del plan original,
+más HU-13 y menos HU-06c por CR-01); HU-06c y HU-14 (8 puntos) quedan para un release 2.
 
 #### Desglose por línea de trabajo
 
 | Línea de trabajo | Objetivo específico | Historias | Puntos |
 |---|---|---|---|
-| Modelo de datos y registro individual | 1 | HU-01, HU-02, HU-03, HU-04, HU-05, HU-06a, HU-06b, HU-06c, HU-07, HU-12 | 30 |
-| Módulo de asistencia por IA | 2 | HU-08, HU-09a, HU-09b, HU-10 | 23 |
+| Modelo de datos y registro individual | 1 | HU-01, HU-02, HU-03, HU-04, HU-05, HU-06a, HU-06b, HU-07, HU-12 | 27 |
+| Módulo de asistencia por IA | 2 | HU-08, HU-09a, HU-09b, HU-10, HU-13 | 25 |
 | Interfaz simple y validación | 3 | HU-11 | 5 |
-| Total | | | 58 |
+| Total del release | | | 57 |
+| Release 2 (Product Backlog) | — | HU-06c, HU-14 | 8 |
 
 #### Historias para dividir
 
@@ -785,13 +822,13 @@ capacidad del Sprint.
 
 | Velocidad | Puntos por Sprint | Cálculo | Sprints |
 |---|---|---|---|
-| Mínima | 10 | 58 ÷ 10 = 5,8 | 6 |
-| Inicial | 12 | 58 ÷ 12 = 4,8 | 5 |
-| Máxima | 13 | 58 ÷ 13 = 4,5 | 5 |
+| Mínima | 10 | 57 ÷ 10 = 5,7 | 6 |
+| Inicial | 12 | 57 ÷ 12 = 4,75 | 5 |
+| Máxima | 13 | 57 ÷ 13 = 4,4 | 5 |
 
 El release necesita entre 5 y 6 Sprints. El plazo se fija en 5 Sprints: si la velocidad real
-queda en 10 puntos, el Product Owner devuelve al Product Backlog primero HU-06c y luego HU-06a,
-las historias de menor prioridad (contingencia de R-05).
+queda en 10 puntos, el Product Owner devuelve al Product Backlog HU-06a, la historia de menor
+prioridad del release (contingencia de R-05); HU-06c ya salió del release por CR-01.
 
 #### Incremento por Sprint
 
@@ -801,8 +838,8 @@ las historias de menor prioridad (contingencia de R-05).
 | 2 | 26/10/2026 al 06/11/2026 | HU-04, HU-05, HU-07, HU-11 | 12 | El productor consulta la ficha del animal, ve todos los animales de un propietario, adjunta una fotografía opcional y registra un animal mediante pasos guiados validados con productores. |
 | 3 | 09/11/2026 al 20/11/2026 | HU-08, HU-06b | 10 | La plataforma sugiere el número de arete leído a partir de la fotografía y la ficha registra el peso del animal. |
 | 4 | 23/11/2026 al 04/12/2026 | HU-09a, HU-09b | 13 | La plataforma sugiere la raza y el color/patrón de pelaje del animal a partir de la fotografía. |
-| 5 | 07/12/2026 al 18/12/2026 | HU-10, HU-12, HU-06a, HU-06c | 13 | El producto queda completo: datos de salud y reproducción, corrección manual de las sugerencias del módulo de IA y número de arete como referencia del registro oficial. |
-| Total | | 15 historias | 58 | |
+| 5 | 07/12/2026 al 18/12/2026 | HU-10, HU-12, HU-06a, HU-13 | 12 | El producto queda completo para el release: datos de salud, aviso de fotografía con poca luz, corrección manual de las sugerencias del módulo de IA y número de arete como referencia del registro oficial. |
+| Total | | 15 historias | 57 | |
 
 #### Hitos de entrega
 
@@ -822,7 +859,8 @@ las historias de menor prioridad (contingencia de R-05).
 | Fin del Sprint 1 (23/10/2026) | 48 | 48 |
 | Fin del Sprint 2 (06/11/2026) | 36 | 36 |
 | Fin del Sprint 3 (20/11/2026) | 26 | 26 |
-| Fin del Sprint 4 (04/12/2026) | 13 | 13 |
+| Cambio de alcance CR-01 (20/11/2026): sale HU-06c (−3) y entra HU-13 (+2) | 25 | 25 |
+| Fin del Sprint 4 (04/12/2026) | 12 | 12 |
 | Fin del Sprint 5 (18/12/2026) | 0 | 0 |
 
 Al cierre de cada Sprint se agrega una columna con los puntos pendientes reales. Si superan
@@ -897,7 +935,7 @@ revisan además cada semana en el Daily Scrum.
 | R-03 | Si el proveedor de OCR o de IA agota la cuota gratuita, cambia sus precios o deja de estar disponible, entonces se detiene el registro asistido por fotografía. | Tercero | Amenaza | HU-08, HU-09a, HU-09b | 2 | 3 | **6 — Alta prioridad** | Developer 2 |
 | R-06 | Si los productores adultos mayores no logran completar el registro sin ayuda, entonces no se cumple el tercer objetivo específico. | Negocio | Amenaza | HU-11 | 2 | 3 | **6 — Alta prioridad** | Developer 3 |
 | R-09 | Si la conectividad en las fincas es intermitente, entonces la carga de la fotografía y la lectura del arete fallan o tardan demasiado. | Técnico | Amenaza | HU-07, HU-08, HU-09a, HU-09b | 3 | 2 | **6 — Alta prioridad** | Developer 1 |
-| R-10 | Si al definir con el médico veterinario los datos de salud y reproducción resultan más de los previstos, entonces HU-06a y HU-06c no caben en el Sprint 5. | Alcance | Amenaza | HU-06a, HU-06c | 2 | 2 | 4 — Vigilar | Marco López Quesada (Product Owner) |
+| R-10 | Si al definir con el médico veterinario los datos de salud y reproducción resultan más de los previstos, entonces HU-06a no cabe en el Sprint 5. | Alcance | Amenaza | HU-06a | 2 | 2 | 4 — Vigilar | Marco López Quesada (Product Owner) |
 | R-11 (+) | Si una cooperativa o asociación de productores acepta difundir la plataforma y aportar productores para las pruebas, entonces se consiguen más participantes para las pruebas de usabilidad y un canal de adopción. | Tercero | Oportunidad | HU-11 | 2 | 2 | 4 — Vigilar | Marco López Quesada |
 | R-07 | Si la cédula del propietario, dato protegido por la Ley N.º 8968, se maneja de forma inadecuada, entonces el proyecto incumple la normativa. | Negocio | Amenaza | HU-01, HU-05 | 1 | 3 | 3 — Vigilar | Developer 1 |
 | R-08 | Si SENASA/Trazar-Agro cambia el formato del arete o sus reglas, entonces la referencia al registro oficial queda desactualizada. | Tercero | Amenaza | HU-12 | 1 | 2 | 2 — Aceptar | Joseph Salazar Araya |
@@ -921,13 +959,13 @@ respuesta.
 
 | ID | Estrategia | Acciones concretas | Ítem en el backlog | Disparador | Plan de contingencia | Plan de respaldo | Dueño | Fecha de revisión | Riesgo residual |
 |---|---|---|---|---|---|---|---|---|---|
-| R-05 | Mitigar | Confirmar las horas disponibles de cada estudiante antes de cada Sprint Planning y ajustar el Sprint Backlog a esa capacidad; un Developer que no construye la historia de IA revisa su diseño desde la primera tarea. | M-04 (RIG-65), Sprints 1 a 5 | A mitad de un Sprint más de la mitad de los puntos sigue en Por hacer, o un Sprint cierra con menos de 8 puntos en Hecho. | El Product Owner devuelve al Product Backlog HU-06c y luego HU-06a. | Se informa a los profesores con una propuesta de ajuste de alcance, según el escalamiento de la Sección 10. | Joseph Salazar Araya (Scrum Master) | Cada Sprint Planning: 12/10, 26/10, 09/11, 23/11 y 07/12/2026 | 2 × 2 = 4 · Vigilar |
+| R-05 | Mitigar | Confirmar las horas disponibles de cada estudiante antes de cada Sprint Planning y ajustar el Sprint Backlog a esa capacidad; un Developer que no construye la historia de IA revisa su diseño desde la primera tarea. | M-04 (RIG-65), Sprints 1 a 5 | A mitad de un Sprint más de la mitad de los puntos sigue en Por hacer, o un Sprint cierra con menos de 8 puntos en Hecho. | El Product Owner devuelve al Product Backlog HU-06a (HU-06c ya salió del release por CR-01). | Se informa a los profesores con una propuesta de ajuste de alcance, según el escalamiento de la Sección 10. | Joseph Salazar Araya (Scrum Master) | Cada Sprint Planning: 12/10, 26/10, 09/11, 23/11 y 07/12/2026 | 2 × 2 = 4 · Vigilar |
 | R-01 | Mitigar | Probar el servicio de OCR con al menos 20 fotografías reales de aretes antes de integrarlo en HU-08; guiar al productor para encuadrar el arete; mantener siempre el ingreso manual (criterio 2 de HU-08). | M-01 (RIG-62), Sprint 2 | La prueba lee correctamente menos del 70 % de los aretes. | El ingreso manual pasa a ser el flujo principal y la lectura del OCR queda como sugerencia opcional. | Se prueba el proveedor alterno de OCR (Azure AI Vision) con las mismas fotografías. | Developer 2 | 06/11/2026 | 1 × 2 = 2 · Aceptar |
 | R-02 | Mitigar | Probar por especie la sugerencia de raza y color/patrón antes de integrarla en HU-09a y HU-09b; ofrecer la sugerencia solo en las especies donde funcione. | M-02 (RIG-63), Sprint 3 | La prueba acierta en menos del 60 % de las fotografías de alguna especie. | La sugerencia queda solo para bovinos; en las demás especies la raza y el color/patrón se eligen de una lista (HU-11) y se corrigen manualmente (HU-10). | Se retira la sugerencia de raza y color/patrón y todos los datos se eligen de listas. | Developer 2 | 20/11/2026 | 2 × 1 = 2 · Aceptar |
 | R-03 | Mitigar | Encapsular el OCR y la IA detrás de una interfaz propia para poder cambiar de proveedor; configurar alertas de consumo; tener identificado un proveedor alterno. | M-03 (RIG-64), Sprint 3 | El consumo llega al 80 % de la cuota gratuita, el proveedor anuncia cambios de precio o el servicio falla más de una vez en una semana. | Cambiar al proveedor alterno; mientras tanto, el registro sigue con ingreso manual. | El registro queda solo con ingreso manual hasta integrar otro proveedor en el Sprint siguiente. | Developer 2 | 20/11/2026 | 1 × 2 = 2 · Aceptar |
 | R-06 | Mitigar | Validar el registro guiado con productores reales o simulados en el Sprint 2 (criterio 3 de HU-11) y repetir la prueba con el registro completo en el Sprint 5; usar textos y botones grandes y pocos pasos. | M-07 (RIG-68), Sprint 5 | Un productor no completa el registro sin ayuda o tarda más de 5 minutos. | Quitar pasos opcionales del registro guiado y dejar la fotografía y las sugerencias para después del registro básico. | Agregar una pantalla de ayuda con los pasos del registro y repetir la prueba con otros 3 productores. | Developer 3 | 06/11/2026 y 18/12/2026 | 1 × 3 = 3 · Vigilar |
 | R-09 | Mitigar | Comprimir la fotografía antes de subirla, reintentar la carga y guardar el registro sin esperar la lectura del arete. | M-06 (RIG-67), Sprint 2 | Una carga o una lectura falla por conexión en las pruebas o tarda más de 30 segundos. | Registrar el animal sin fotografía (HU-07 lo permite) y adjuntarla después. | Reducir la resolución máxima de la fotografía que se sube. | Developer 1 | 06/11/2026 | 2 × 1 = 2 · Aceptar |
-| R-10 | Mitigar | Definir con un médico veterinario los datos de salud y reproducción antes del Sprint Planning 5 y reestimar HU-06a y HU-06c si cambia su tamaño. | M-05 (RIG-66), Sprint 4 | La reestimación de HU-06a y HU-06c suma más de 6 puntos. | Dejar en el Product Backlog la historia de la ficha detallada de menor valor. | Registrar salud y reproducción como un campo de observaciones con fecha. | Marco López Quesada (Product Owner) | 04/12/2026 | 1 × 2 = 2 · Aceptar |
+| R-10 | Mitigar | Definir con un médico veterinario los datos de salud y reproducción antes del Sprint Planning 5 y reestimar HU-06a si cambia su tamaño. | M-05 (RIG-66), Sprint 4 | La reestimación de HU-06a supera los 3 puntos. | Dejar en el Product Backlog la historia de la ficha detallada de menor valor. | Registrar salud y reproducción como un campo de observaciones con fecha. | Marco López Quesada (Product Owner) | 04/12/2026 | 1 × 2 = 2 · Aceptar |
 | R-11 (+) | Compartir | Proponer a una cooperativa o asociación de productores de la zona participar en las pruebas de usabilidad y difundir la plataforma entre sus asociados. | RIG-27 (tarea de HU-11), Sprint 2 | La cooperativa o asociación responde favorablemente. | Ampliar el grupo de la segunda prueba de usabilidad (M-07) con sus asociados. | Si no responde, las pruebas siguen con productores conocidos del equipo. | Marco López Quesada | 23/10/2026 | — |
 | R-07 | Evitar | Recolectar solo la cédula y los datos necesarios, mostrar un aviso de consentimiento en el registro del propietario y usar solo cédulas ficticias en las pruebas y la demostración. | M-08 (RIG-69), Sprint 1 | Se planea mostrar, exportar o compartir la cédula fuera de la ficha del propietario, o aparece una cédula real en los datos de prueba. | Enmascarar la cédula en las pantallas y retirar cualquier dato real de la base de datos. | Suspender el registro de propietarios hasta corregir el manejo de la cédula. | Developer 1 | 23/10/2026 | 1 × 2 = 2 · Aceptar |
 | R-08 | Aceptar (activa) | HU-12 guarda el arete solo como referencia, sin conexión con Trazar-Agro; se revisa la información pública de SENASA antes de desarrollarla. | M-09 (RIG-70), Sprint 4 | SENASA publica cambios en el formato del arete o en las reglas de Trazar-Agro. | Ajustar la validación del formato del arete. | Guardar el número de arete sin validar su formato. | Joseph Salazar Araya | 04/12/2026 | 1 × 1 = 1 · Aceptar |
@@ -946,7 +984,7 @@ aplica el plan de contingencia según el escalamiento de la Sección 10.
 | Cada semana | Daily Scrum | Riesgos de alta prioridad: R-05, R-01, R-02, R-03, R-06 y R-09 |
 | 23/10/2026 | Sprint Review 1 | R-05, R-07, R-11 |
 | 06/11/2026 | Sprint Review 2 | R-01, R-04, R-05, R-06, R-09 |
-| 20/11/2026 | Sprint Review 3 | R-02, R-03, R-04, R-05 |
+| 20/11/2026 | Sprint Review 3 | R-02, R-03, R-04, R-05; además R-01 (CR-01: HU-13 reduce las lecturas fallidas por poca luz), R-07 (CR-02) y R-08 (CR-03) |
 | 04/12/2026 | Sprint Review 4 | R-04, R-05, R-08, R-10 |
 | 18/12/2026 | Sprint Review 5 | Todos los riesgos, para el cierre del proyecto |
 
@@ -1169,6 +1207,39 @@ R = realiza, A = aprueba y responde por el resultado, C = es consultado.
 | 11/11/2026 | HU-05 pasa al Sprint 2 y HU-06b al Sprint 3. | Ningún Sprint supera la velocidad máxima esperada de 13 puntos. | Marco López Quesada (Product Owner) |
 | 11/11/2026 | Proveedores: Vercel, Supabase, Google Cloud Vision y Azure AI Custom Vision. | Sus planes gratuitos cubren las pruebas y la demostración. | Scrum Team |
 | 11/11/2026 | La Matriz de Riesgos califica probabilidad e impacto de 1 a 3 e incluye amenazas y oportunidades. | Tres niveles se califican más rápido y alcanzan para un equipo pequeño; registrar oportunidades permite aprovecharlas. | Scrum Team |
+| 18/11/2026 | Se adoptan 10 Working Agreements y el flujo de solicitudes de cambio (Sección 10). | Las reglas acordadas antes de que surja un conflicto lo previenen. | Scrum Team, por consenso con puño de cinco |
+| 20/11/2026 | CR-01 aprobada: HU-13 entra al Sprint 5 y HU-06c vuelve al Product Backlog. | Atiende la falla observada en la Review del Sprint 3 sin superar 13 puntos en el Sprint 5. | Marco López Quesada (Product Owner), por consulta |
+| 20/11/2026 | CR-02 diferida al release 2 (HU-14). | No hay capacidad en el release y hay que definir cómo proteger la cédula en el archivo. | Marco López Quesada (Product Owner), por consulta |
+| 20/11/2026 | CR-03 rechazada. | La conexión directa con Trazar-Agro está fuera del alcance. | Marco López Quesada (Product Owner), por consulta |
+
+### Registro de Solicitudes de Cambio
+
+**Flujo de un cambio** (acordado el 18/11/2026, WA-10 de la Sección 10):
+
+1. **Solicitud:** cualquier interesado o integrante del equipo puede pedir un cambio en la
+   Sprint Review, por correo o en el Daily Scrum. El Product Owner lo registra el mismo día en
+   esta tabla con un ID (CR-nn).
+2. **Evaluación:** en el refinamiento siguiente, los Developers lo estiman en puntos con
+   planning poker y el Scrum Master revisa su efecto en los riesgos (Sección 08). Se evalúa el
+   impacto en alcance, tiempo (Sprints y velocidad), costo (horas del equipo y servicios) y
+   riesgo.
+3. **Decisión:** el Product Owner decide por consulta al equipo: aprobar (con el Sprint en que
+   entra), diferir (queda en el Product Backlog para un release posterior) o rechazar. Ningún
+   cambio entra al Sprint en curso si pone en riesgo su Sprint Goal; si un cambio aprobado no
+   cabe en la velocidad máxima de 13 puntos, se negocia qué historia sale.
+4. **Registro y comunicación:** la decisión se registra en esta tabla, en las decisiones
+   registradas y en Jira (historia con la etiqueta `cambio`; las diferidas llevan además
+   `release-2`). El Product Owner la comunica al solicitante en un máximo de 24 horas y la
+   resume en la siguiente Sprint Review.
+
+| ID | Fecha | Solicitante | Descripción | Impacto | Decisión | Justificación | Responsable | Jira |
+|---|---|---|---|---|---|---|---|---|
+| CR-01 | 20/11/2026 | Productor invitado a la Sprint Review 3 (rol simulado por el equipo) | Avisar cuando la fotografía tiene poca luz o está desenfocada antes de leer el arete, para tomarla de nuevo. | **Alcance:** nueva HU-13 (2 puntos); HU-06c (3 puntos) sale del release, que queda en 57 puntos.<br>**Tiempo:** sin Sprint adicional; el Sprint 5 queda en 12 puntos.<br>**Costo:** USD 0 en servicios; las horas del equipo no cambian (5 Sprints).<br>**Riesgo:** baja R-01; al salir HU-06c baja R-10. | **Aprobada** el 20/11/2026 · entra al **Sprint 5**; HU-06c vuelve al Product Backlog (release 2). | Atiende una falla observada en la Review del Sprint 3. No entra al Sprint 4 para no poner en riesgo su Sprint Goal; en el Sprint 5 se cambia por HU-06c, la historia de prioridad Baja, para no superar 13 puntos. | Marco López Quesada (Product Owner) decide; Developer 2 desarrolla | RIG-89 (HU-13), RIG-76 (HU-06c) |
+| CR-02 | 10/11/2026 | Cooperativa de productores, por correo | Exportar a PDF la lista de animales de un propietario para presentarla en la cooperativa. | **Alcance:** nueva HU-14 (5 puntos).<br>**Tiempo:** no cabe en los Sprints 4 (13 puntos) y 5 (12 puntos); entrar exigiría sacar historias de mayor prioridad o un sexto Sprint.<br>**Costo:** unas 20 horas del equipo (≈ ₡70.180).<br>**Riesgo:** sube R-07, porque la cédula sale de la plataforma en un archivo. | **Diferida al release 2** el 20/11/2026. | No es parte del Product Goal del release y no hay capacidad sin sacar historias de mayor valor; antes hay que definir cómo enmascarar la cédula en el archivo. | Marco López Quesada (Product Owner) | RIG-90 (HU-14) |
+| CR-03 | 20/11/2026 | Productor invitado a la Sprint Review 3 (rol simulado por el equipo) | Registrar el animal en Trazar-Agro/SENASA directamente desde la plataforma. | **Alcance:** contradice la declaración de alcance (Sección 06).<br>**Tiempo:** 13 puntos o más, al menos un Sprint adicional; no hay un servicio público conocido para integrarse.<br>**Costo:** no estimable.<br>**Riesgo:** alto; regulatorio (R-08) y de duplicar o alterar el registro oficial. | **Rechazada** el 20/11/2026. | El producto complementa el registro oficial sin sustituirlo; HU-12 ya guarda el arete como referencia. Se le explicó al productor en la misma Review. | Marco López Quesada (Product Owner) | — (no entra al Product Backlog) |
+
+El costo en horas de CR-02 se calcula con la velocidad inicial: 48 horas por Sprint ÷ 12 puntos
+= 4 horas por punto; 5 puntos × 4 h × ₡3.509 (Sección 07).
 
 ### Actas de Sprint Review y Sprint Retrospective
 
@@ -1244,9 +1315,9 @@ etiqueta `mejora`.
 | Fecha y duración | Viernes 20/11/2026 · 1 hora |
 | Sprint Goal | Permitir al productor obtener el número de arete leído automáticamente a partir de la fotografía y registrar el peso del animal en su ficha. **Se cumplió.** |
 | Historias mostradas y DoD | HU-08 (8) y HU-06b (2): 10 puntos. Las 2 cumplen la DoD y el Product Owner las aceptó. |
-| Retroalimentación | 1. Con una fotografía tomada con poca luz no se leyó el arete; el productor lo ingresó a mano, como prevé HU-08.<br>2. Preguntó si podrá corregir el arete leído; se le indicó que esa es HU-10, del Sprint 5. |
-| Cambios al Product Backlog | Sin cambios: ambas observaciones las cubren HU-08 y HU-10. |
-| Estado del release | 32 de 58 puntos terminados (55 %); quedan 26 puntos, igual que el plan. Velocidad real: 10 puntos. |
+| Retroalimentación | 1. Con una fotografía tomada con poca luz no se leyó el arete; el productor lo ingresó a mano, como prevé HU-08, y pidió que la plataforma le avise antes para repetir la foto.<br>2. Preguntó si podrá corregir el arete leído; se le indicó que esa es HU-10, del Sprint 5.<br>3. Preguntó si la plataforma puede registrar el animal directamente en Trazar-Agro. |
+| Cambios al Product Backlog | Se registran tres solicitudes de cambio (Sección 11): la observación 1 es CR-01, aprobada: entra HU-13 al Sprint 5 y HU-06c vuelve al Product Backlog; la 3 es CR-03, rechazada por estar fuera del alcance. También se decide CR-02 (exportar a PDF, pedida por una cooperativa), diferida al release 2. La observación 2 la cubre HU-10. |
+| Estado del release | 32 de 58 puntos terminados (55 %); quedan 26 puntos, igual que el plan. Velocidad real: 10 puntos. Después de CR-01, el release queda en 57 puntos y quedan 25. |
 
 **Acta de Sprint Retrospective**
 
@@ -1273,7 +1344,7 @@ etiqueta `mejora`.
 | Historias mostradas y DoD | HU-09a (8) y HU-09b (5): 13 puntos. Las 2 cumplen la DoD y el Product Owner las aceptó. |
 | Retroalimentación | 1. En un animal cruzado, la raza sugerida no coincidió con la que conoce el productor; se le mostró que puede completarla a mano y que HU-10 (Sprint 5) le permite corregir lo sugerido.<br>2. El productor valoró no tener que escribir la raza ni el color en los animales de raza definida. |
 | Cambios al Product Backlog | Sin cambios: la observación 1 la cubre HU-10. |
-| Estado del release | 45 de 58 puntos terminados (78 %); quedan 13 puntos, igual que el plan. Velocidad real: 13 puntos. |
+| Estado del release | 45 de 57 puntos terminados (79 %); quedan 12 puntos, igual que el plan ajustado por CR-01. Velocidad real: 13 puntos. |
 
 **Acta de Sprint Retrospective**
 
@@ -1296,11 +1367,11 @@ etiqueta `mejora`.
 | Campo | Detalle |
 |---|---|
 | Fecha y duración | Viernes 18/12/2026 · 1 hora |
-| Sprint Goal | Permitir al productor completar los datos de salud y reproducción del animal, corregir los datos sugeridos por el módulo de IA y usar el número de arete como referencia del registro oficial. **Se cumplió.** |
-| Historias mostradas y DoD | HU-10 (2), HU-12 (5), HU-06a (3) y HU-06c (3): 13 puntos. Las 4 cumplen la DoD y el Product Owner las aceptó. La prueba de usabilidad 2 (M-07) se hizo con 3 productores simulados y el registro completo. |
-| Retroalimentación | 1. En la prueba de usabilidad 2, los productores corrigieron sin ayuda la raza sugerida de un animal cruzado.<br>2. El productor confirmó que el número de arete se guarda como referencia sin cambiar su registro oficial. |
-| Cambios al Product Backlog | Sin cambios: es el último Sprint del release. |
-| Estado del release | 58 de 58 puntos terminados (100 %); quedan 0 puntos, igual que el plan. Velocidad real: 13 puntos. Release completo en los 5 Sprints. |
+| Sprint Goal | Permitir al productor completar los datos de salud del animal, recibir un aviso cuando la fotografía tiene poca luz, corregir los datos sugeridos por el módulo de IA y usar el número de arete como referencia del registro oficial. **Se cumplió.** |
+| Historias mostradas y DoD | HU-10 (2), HU-12 (5), HU-06a (3) y HU-13 (2): 12 puntos. Las 4 cumplen la DoD y el Product Owner las aceptó. La prueba de usabilidad 2 (M-07) se hizo con 3 productores simulados y el registro completo. |
+| Retroalimentación | 1. En la prueba de usabilidad 2, los productores corrigieron sin ayuda la raza sugerida de un animal cruzado.<br>2. El productor confirmó que el número de arete se guarda como referencia sin cambiar su registro oficial.<br>3. Con una fotografía tomada al atardecer, la plataforma avisó de la poca luz (HU-13); el productor la repitió y el arete se leyó. |
+| Cambios al Product Backlog | Sin cambios: es el último Sprint del release. HU-06c y HU-14 quedan en el Product Backlog para un release 2. |
+| Estado del release | 57 de 57 puntos terminados (100 %); quedan 0 puntos, igual que el plan ajustado por CR-01. Velocidad real: 12 puntos. Release completo en los 5 Sprints. |
 
 **Acta de Sprint Retrospective**
 
