@@ -1233,6 +1233,8 @@ registra esta acta.
 | 11/11/2026 | 5166e84 | La Matriz de Riesgos pasa a la escala de 1 a 3 con descripción «si ocurre X, entonces Y», categoría, tipo y dueño, y agrega la oportunidad R-11; el Plan de Mitigación agrega plan de respaldo y riesgo residual; el Plan de adquisiciones agrega tipo de contrato y plan de salida. | 08, 11 |
 | 11/11/2026 | e903520 | El desarrollo y la verificación cruzada se atribuyen a las etiquetas Developer 1 a 3 en el Sprint Backlog 1, el tablero, la Definition of Done, el Plan de Mitigación, la matriz de responsabilidades y los Working Agreements. | 05, 08, 09, 10, 11 |
 | 17/11/2026 | 008809e | Se agregan las Actas de Sprint Review y Sprint Retrospective de los Sprints 1 a 5 (Sprint Goal, historias que cumplen la DoD, retroalimentación, cambios al Product Backlog, estado del release, seguimiento de acciones y acciones de mejora con dueño, fecha y verificación) y la columna de puntos pendientes reales en el burndown del release. | 07, 11 |
+| 22/11/2026 | 4046645 | Se agrega el Registro de Solicitudes de Cambio con su flujo y tres solicitudes: CR-01 aprobada (HU-13 entra al Sprint 5 y HU-06c vuelve al Product Backlog), CR-02 diferida al release 2 (HU-14) y CR-03 rechazada. Se ajustan el release a 57 puntos, el Sprint Backlog 5, la estimación, el burndown, R-05, R-10, las actas de los Sprints 3 a 5 y las decisiones registradas; en Jira se agregan RIG-89 y RIG-90 y RIG-76 pasa al Product Backlog. | 05, 06, 07, 08, 11 |
+| 22/11/2026 | 9fb5155 | Se reemplazan los Working Agreements por 10 acuerdos verificables y se agrega el acta de acuerdos del 18/11/2026 con el puño de cinco; el commit lo firman Marco López Quesada y Joseph Salazar Araya. | 10, 11 |
 
 #### Decisiones registradas
 
