@@ -1142,17 +1142,58 @@ R = realiza, A = aprueba y responde por el resultado, C = es consultado.
 
 ### Working Agreements
 
-- La Daily Scrum dura 15 minutos y se hace todos los días hábiles a la hora acordada en el
-  Sprint Planning; quien no puede asistir deja su avance y sus bloqueos como comentario en
-  Jira antes de esa hora.
-- Nadie empieza una historia nueva si la columna En progreso llegó a su límite WIP: primero
-  ayuda a revisar o terminar otra.
-- Cada historia se trabaja en una rama propia con su ID (por ejemplo, `HU-08-lectura-arete`) y
-  entra a la rama principal solo con la revisión de un Developer que no la construyó.
-- Jira se actualiza el mismo día en que cambia el estado de una tarea.
-- Las observaciones se hacen sobre el trabajo, no sobre la persona; los desacuerdos se
-  resuelven con el escalamiento de esta sección.
-- Los acuerdos se revisan en cada Retrospective y cualquier cambio se registra en la Sección 11.
+Acordados por todo el equipo el 18/11/2026 (ver el acta de acuerdos más abajo). Se revisan en
+cada Sprint Retrospective y todo cambio se registra en la Sección 11; la próxima revisión es el
+04/12/2026, en la Retrospective del Sprint 4.
+
+| ID | Tema | Acuerdo | Cómo se verifica |
+|---|---|---|---|
+| WA-01 | Comunicación | Escribimos las decisiones y los bloqueos como comentario en la historia o tarea de Jira; el chat del equipo sirve para coordinar y siempre enlaza a Jira. | Cada decisión registrada en la Sección 11 tiene su comentario en Jira. |
+| WA-02 | Comunicación | Respondemos los mensajes del equipo en un máximo de 24 horas y avisamos un bloqueo el mismo día en que lo detectamos, con la bandera de impedimento de Jira. | La fecha de la bandera coincide con el día en que se comentó el bloqueo. |
+| WA-03 | Ritmo | La Daily Scrum dura 15 minutos y empieza a la hora acordada en el Sprint Planning; quien no puede asistir deja su avance y sus bloqueos en Jira antes de esa hora. | Cada ausencia a la Daily tiene su comentario en Jira antes de la hora. |
+| WA-04 | Ritmo | Cuando una historia lleva más de 2 días hábiles en En progreso, la conversamos en la Daily siguiente y acordamos cómo destrabarla. | En Jira, toda historia con más de 2 días en En progreso tiene un comentario con lo acordado. |
+| WA-05 | Calidad | Cuando En progreso llega a su límite WIP, quien queda libre ayuda a revisar o terminar una historia abierta antes de empezar otra. | El tablero nunca supera el límite WIP de 2 historias en En progreso. |
+| WA-06 | Calidad | Trabajamos cada historia en una rama con su ID (por ejemplo, `HU-08-lectura-arete`), que entra a la rama principal con la revisión de un Developer que no la construyó. | Cada rama integrada tiene la revisión registrada en la tarea de verificación de Jira. |
+| WA-07 | Calidad | Verificamos cada historia en un máximo de 1 día hábil después de que llega a En revisión y la movemos a Hecho solo si cumple la Definition of Done. | Ninguna historia pasa más de 1 día hábil en En revisión. |
+| WA-08 | Decisiones | El Product Owner decide qué se hace y en qué orden después de consultar al equipo, y los Developers deciden cómo. Las decisiones del equipo se cierran con puño de cinco cuando los dos muestran 3 o más; si alguien muestra 0 o 1, primero explica qué haría falta. Si no hay acuerdo, desempata el Product Owner en alcance y el Scrum Master en proceso. | Cada decisión registrada en la Sección 11 indica quién decidió y con qué método. |
+| WA-09 | Conflictos | Planteamos los desacuerdos con hechos observables sobre el trabajo, en la Daily o en la Retrospective, y buscamos primero colaborar: comparar las opciones con criterios medibles. Si no se resuelven en 2 días hábiles, el Scrum Master los lleva al Product Owner y, si persisten, consultamos a los profesores (escalamiento de esta sección). | Cada desacuerdo escalado queda en las decisiones registradas con su resolución. |
+| WA-10 | Cambios | Registramos toda solicitud de cambio como CR en la Sección 11 y en Jira antes de evaluarla, y ninguna entra al Sprint en curso si pone en riesgo su Sprint Goal. | Cada historia con la etiqueta `cambio` en Jira tiene su CR en el registro. |
+
+#### Acta de acuerdos del equipo
+
+| Campo | Detalle |
+|---|---|
+| Fecha y duración | Miércoles 18/11/2026 · 60 minutos, en la clase de la Semana 10 (Fase 3) |
+| Participantes | Marco López Quesada (Product Owner) y Joseph Salazar Araya (Scrum Master); ambos cubren las etiquetas Developer 1 a 3 |
+| Facilita | Joseph Salazar Araya (Scrum Master) |
+| Insumos | Los Working Agreements del 11/11/2026, el caso de la Fase 2 (tres tensiones en un mismo Sprint) y las Retrospectives de los Sprints 1 y 2 |
+| Temas | 1. Revisar los 6 acuerdos vigentes.<br>2. Agregar acuerdos sobre decisiones, conflictos y cambios.<br>3. Definir el flujo de las solicitudes de cambio (Sección 11). |
+| Método de decisión | Consenso probado con puño de cinco: un acuerdo se cierra cuando los dos muestran 3 o más; si alguien muestra 0 o 1, explica qué haría falta para subir y el acuerdo se reformula. |
+| Registro del puño de cinco | Se registra como simulación, igual que las actas de Sprint de la Sección 11. |
+
+**Resultado del puño de cinco** (Marco López Quesada / Joseph Salazar Araya):
+
+| Acuerdo | Primera ronda | Qué se ajustó | Ronda final | Resultado |
+|---|---|---|---|---|
+| WA-01 | 4 / 5 | — | — | Acordado |
+| WA-02 | 4 / 4 | — | — | Acordado |
+| WA-03 | 5 / 4 | — | — | Acordado |
+| WA-04 | 3 / 1 | La propuesta era 1 día. Joseph explicó que, con la carga de otros cursos, una historia de IA puede pasar más de un día en progreso sin estar trabada; se amplió a 2 días hábiles. | 4 / 4 | Acordado |
+| WA-05 | 4 / 4 | — | — | Acordado |
+| WA-06 | 5 / 4 | — | — | Acordado |
+| WA-07 | 2 / 4 | La propuesta era verificar el mismo día. Marco explicó que no siempre es posible por otros cursos; se cambió a un máximo de 1 día hábil. | 4 / 4 | Acordado |
+| WA-08 | 4 / 3 | — | — | Acordado |
+| WA-09 | 4 / 4 | — | — | Acordado |
+| WA-10 | 5 / 4 | — | — | Acordado |
+| Flujo de solicitudes de cambio (Sección 11) | 4 / 4 | — | — | Acordado |
+
+**Acuerdos:** se adoptan los Working Agreements WA-01 a WA-10 y el flujo de solicitudes de
+cambio. Reemplazan a los 6 acuerdos del 11/11/2026.
+
+**Firmas:** Marco López Quesada y Joseph Salazar Araya, como autor y coautor del commit que
+registra esta acta.
+
+**Próxima revisión:** Retrospective del Sprint 4 (04/12/2026).
 
 ---
 
