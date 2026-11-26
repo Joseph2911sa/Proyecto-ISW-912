@@ -230,7 +230,7 @@ herramienta propia, detallada y fácil de usar para el control individual de cad
 
 El ciclo de vida del proyecto es híbrido:
 
-- **Parte predictiva:** la fecha de entrega del Expediente (Semana 11, 25/11/2026), la
+- **Parte predictiva:** la fecha de entrega del Expediente (02/12/2026), la
   duración del release (5 Sprints de 2 semanas, del 12/10/2026 al 18/12/2026) y el alcance
   general, definido por los tres objetivos específicos, se fijan desde el inicio.
 - **Parte adaptativa:** la precisión del OCR y de la IA solo se conoce al probar los
@@ -247,7 +247,7 @@ El trabajo avanza por tres líneas, tomadas de los objetivos específicos:
 3. Interfaz simple y validación: pasos guiados y mínima digitación, validados con
    productores reales o simulados.
 
-En la Semana 11 (25/11/2026) se entrega el Expediente completo, con la planificación del
+El 02/12/2026 se entrega el Expediente completo, con la planificación del
 release, y el equipo lo defiende ante los profesores del curso. El release planificado
 termina con el Sprint 5, el 18/12/2026.
 
@@ -723,10 +723,10 @@ Historias que quedan en el Product Backlog para un release 2, sin Sprint asignad
 
 El proyecto sigue el calendario académico del II Cuatrimestre 2026. El producto se planifica
 en 5 Sprints de 2 semanas, del 12/10/2026 al 18/12/2026. El Expediente completo se entrega y
-se defiende en la Semana 11 (25/11/2026), durante el Sprint 4.
+se defiende el 02/12/2026, durante el Sprint 4.
 
 **Hitos:** inicio del Sprint 1 (12/10/2026); primera prueba de usabilidad del registro guiado
-(Sprint 2, HU-11); entrega y defensa del Expediente (25/11/2026); segunda prueba de
+(Sprint 2, HU-11); entrega y defensa del Expediente (02/12/2026); segunda prueba de
 usabilidad (Sprint 5, M-07); cierre del release en la Sprint Review del Sprint 5 (18/12/2026).
 
 **Dependencias que condicionan el orden:** HU-01 → HU-02 → HU-03, HU-04 y HU-05;
@@ -847,7 +847,7 @@ prioridad del release (contingencia de R-05); HU-06c ya salió del release por C
 |---|---|---|
 | Sprint Review de cada Sprint | 23/10, 06/11, 20/11, 04/12 y 18/12/2026 | Scrum Team y productores invitados |
 | Prueba de usabilidad 1 (HU-11) | Sprint 2 | 3 productores reales o simulados |
-| Entrega y defensa del Expediente | 25/11/2026 | Profesores del curso |
+| Entrega y defensa del Expediente | 02/12/2026 | Profesores del curso |
 | Prueba de usabilidad 2 (M-07) | Sprint 5 | 3 productores reales o simulados |
 | Cierre del release | 18/12/2026 | Scrum Team |
 
@@ -915,7 +915,7 @@ revisan además cada semana en el Daily Scrum.
 |---|---|---|
 | 1 | Baja (menos de 30 %) | Bajo: retraso menor dentro del mismo Sprint, sin afectar el Sprint Goal. |
 | 2 | Media (30 % a 60 %) | Medio: una historia pasa al Sprint siguiente o se reduce su alcance. |
-| 3 | Alta (más de 60 %) | Alto: compromete la entrega de la Semana 11, el Product Goal o un objetivo específico. |
+| 3 | Alta (más de 60 %) | Alto: compromete la entrega del Expediente, el Product Goal o un objetivo específico. |
 
 **Prioridad = Probabilidad × Impacto.**
 
@@ -1099,7 +1099,7 @@ R = realiza, A = aprueba y responde por el resultado, C = es consultado.
 | Productores adultos mayores | 2 | 5 | Cambios hechos a partir de sus observaciones de usabilidad | Pruebas tempranas; sus observaciones se revisan al cierre de cada Sprint | Sesión de prueba de usabilidad y Sprint Review | Marco López Quesada |
 | SENASA / Trazar-Agro | 5 | 3 | Que el alcance complementa el registro oficial sin duplicarlo | Al definir cada Sprint, en el Sprint Planning | Consulta de su información pública | Joseph Salazar Araya |
 | Equipo desarrollador | 5 | 5 | Avance, bloqueos y decisiones técnicas | Todos los días en el Daily Scrum; cada Sprint en la Review y la Retrospective | Daily Scrum de 15 minutos, tablero de Jira y comentarios en la historia o tarea | Joseph Salazar Araya |
-| Profesores del curso | 4 | 4 | Avance del Expediente y del repositorio | Semanal y en la entrega oficial de la Semana 11 | Repositorio Git, acceso de lectura al proyecto RIG en Jira y clase | Joseph Salazar Araya |
+| Profesores del curso | 4 | 4 | Avance del Expediente y del repositorio | Semanal y en la entrega oficial del 02/12/2026 | Repositorio Git, acceso de lectura al proyecto RIG en Jira y clase | Joseph Salazar Araya |
 | Proveedor de servicio OCR/IA | 2 | 2 | Condiciones de uso, disponibilidad y costo de su servicio | Antes del Sprint en que se integre y de forma ocasional después | Documentación pública del servicio | Joseph Salazar Araya |
 | Cooperativas y asociaciones de productores | 3 | 4 | Avance del producto y su utilidad para los asociados | Al cierre de cada Sprint | Resumen breve del incremento por correo | Marco López Quesada |
 | Médicos veterinarios y asistentes técnicos | 2 | 3 | Datos que tendrá la ficha individual del animal | De forma ocasional, antes de desarrollar la ficha detallada | Consulta breve | Marco López Quesada |
@@ -1235,6 +1235,7 @@ registra esta acta.
 | 17/11/2026 | 008809e | Se agregan las Actas de Sprint Review y Sprint Retrospective de los Sprints 1 a 5 (Sprint Goal, historias que cumplen la DoD, retroalimentación, cambios al Product Backlog, estado del release, seguimiento de acciones y acciones de mejora con dueño, fecha y verificación) y la columna de puntos pendientes reales en el burndown del release. | 07, 11 |
 | 22/11/2026 | 4046645 | Se agrega el Registro de Solicitudes de Cambio con su flujo y tres solicitudes: CR-01 aprobada (HU-13 entra al Sprint 5 y HU-06c vuelve al Product Backlog), CR-02 diferida al release 2 (HU-14) y CR-03 rechazada. Se ajustan el release a 57 puntos, el Sprint Backlog 5, la estimación, el burndown, R-05, R-10, las actas de los Sprints 3 a 5 y las decisiones registradas; en Jira se agregan RIG-89 y RIG-90 y RIG-76 pasa al Product Backlog. | 05, 06, 07, 08, 11 |
 | 22/11/2026 | 9fb5155 | Se reemplazan los Working Agreements por 10 acuerdos verificables y se agrega el acta de acuerdos del 18/11/2026 con el puño de cinco; el commit lo firman Marco López Quesada y Joseph Salazar Araya. | 10, 11 |
+| 26/11/2026 | este commit | La entrega y defensa del Expediente pasa al 02/12/2026 en el ciclo de vida, el plan temporal, los hitos, la escala de impacto de riesgos y el plan de comunicación; se registra la decisión. | 04, 07, 08, 10, 11 |
 
 #### Decisiones registradas
 
@@ -1254,6 +1255,7 @@ registra esta acta.
 | 20/11/2026 | CR-01 aprobada: HU-13 entra al Sprint 5 y HU-06c vuelve al Product Backlog. | Atiende la falla observada en la Review del Sprint 3 sin superar 13 puntos en el Sprint 5. | Marco López Quesada (Product Owner), por consulta |
 | 20/11/2026 | CR-02 diferida al release 2 (HU-14). | No hay capacidad en el release y hay que definir cómo proteger la cédula en el archivo. | Marco López Quesada (Product Owner), por consulta |
 | 20/11/2026 | CR-03 rechazada. | La conexión directa con Trazar-Agro está fuera del alcance. | Marco López Quesada (Product Owner), por consulta |
+| 26/11/2026 | La entrega y defensa del Expediente pasa del 25/11/2026 al 02/12/2026. | Nueva fecha definida por los profesores del curso; cae dentro del Sprint 4, por lo que el plan del release no cambia. | Profesores del curso |
 
 ### Registro de Solicitudes de Cambio
 
