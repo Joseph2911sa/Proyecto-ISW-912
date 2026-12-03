@@ -1257,7 +1257,7 @@ registra esta acta.
 | 22/11/2026 | 9fb5155 | Se reemplazan los Working Agreements por 10 acuerdos verificables y se agrega el acta de acuerdos del 18/11/2026 con el puño de cinco; el commit lo firman Marco López Quesada y Joseph Salazar Araya. | 10, 11 |
 | 26/11/2026 | 138f559 | La entrega y defensa del Expediente pasa al 02/12/2026 en el ciclo de vida, el plan temporal, los hitos, la escala de impacto de riesgos y el plan de comunicación; se registra la decisión. | 04, 07, 08, 10, 11 |
 | 02/12/2026 | dbd1d76 | El costo del equipo se recalcula con los cinco roles del Scrum Team (120 h por Sprint; total del release ₡2.315.940); se actualizan el Lean Canvas y el costo de CR-02. | 02, 07, 11 |
-| 02/12/2026 | este commit | Se completan el Acta de Inicio (hitos, presupuesto, criterios de éxito y aprobación) y la Preparación de la demostración; se separan capacidad y costo, se aclara el origen de los puntos reales del burndown, se marcan como simulación las actas de los Sprints 4 y 5 y se actualiza la versión a 3.0. | 00, 01, 07, 11 |
+| 02/12/2026 | 7467829 | Se completan el Acta de Inicio (hitos, presupuesto, criterios de éxito y aprobación) y la Preparación de la demostración; se separan capacidad y costo, se aclara el origen de los puntos reales del burndown, se marcan como simulación las actas de los Sprints 4 y 5 y se actualiza la versión a 3.0. | 00, 01, 07, 11 |
 
 #### Decisiones registradas
 
