@@ -111,7 +111,7 @@ arete, la raza y el color, como complemento del registro oficial.
 | Solución | Plataforma multi-especie con ficha por animal, código único, asociación a propietario por cédula y módulo de IA/OCR para lectura de arete y sugerencia de raza/color-patrón. |
 | Canales | Aplicación web/móvil; difusión a través de cooperativas y asociaciones de productores agropecuarios. |
 | Flujos de ingreso | Proyecto académico, sin modelo de ingresos definido en esta etapa. |
-| Estructura de costos | Tiempo de desarrollo de los dos estudiantes del equipo; hosting; costo de servicios de OCR/IA en la nube. |
+| Estructura de costos | Tiempo de trabajo de los cinco roles del Scrum Team; hosting; costo de servicios de OCR/IA en la nube. |
 | Métricas clave | Número de animales registrados; tasa de precisión del OCR; tasa de adopción en pruebas con usuarios reales o simulados. |
 | Ventaja injusta | Diseño construido específicamente para el contexto costarricense (conectividad limitada, usuarios adultos mayores) e integración conceptual con Trazar-Agro/SENASA. |
 
@@ -877,12 +877,16 @@ si se excede la cuota.
 | Concepto | Valor |
 |---|---|
 | Tarifa por hora | ₡3.509 (salario mínimo 2026 de Bachiller universitario, ₡664.078,07 al mes, más 26,83 % de cargas sociales patronales, ÷ 30 días ÷ 8 horas) |
-| Dedicación | 12 horas por semana por estudiante |
-| Horas por Sprint | 2 estudiantes × 12 h × 2 semanas = 48 h |
-| Costo por Sprint | ₡168.432 (48 h × ₡3.509) |
-| Subtotal del release (5 Sprints) | ₡842.160 |
-| Reserva de contingencia (10 %) | ₡84.216, equivalente a medio Sprint adicional (24 h) |
-| Total del release | ₡926.376 |
+| Dedicación | 12 horas por semana por rol del Scrum Team |
+| Horas por Sprint | 5 roles (Product Owner, Scrum Master y Developer 1 a 3) × 12 h × 2 semanas = 120 h |
+| Costo por Sprint | ₡421.080 (120 h × ₡3.509) |
+| Subtotal del release (5 Sprints) | ₡2.105.400 (600 h) |
+| Reserva de contingencia (10 %) | ₡210.540, equivalente a medio Sprint adicional (60 h) |
+| Total del release | ₡2.315.940 |
+
+El costo valora el trabajo del Scrum Team completo, como si cada uno de sus cinco roles lo
+cubriera una persona con la dedicación indicada. Es una valoración económica del esfuerzo,
+no un desembolso: los servicios usan planes gratuitos.
 
 #### Servicios
 
@@ -1236,6 +1240,7 @@ registra esta acta.
 | 22/11/2026 | 4046645 | Se agrega el Registro de Solicitudes de Cambio con su flujo y tres solicitudes: CR-01 aprobada (HU-13 entra al Sprint 5 y HU-06c vuelve al Product Backlog), CR-02 diferida al release 2 (HU-14) y CR-03 rechazada. Se ajustan el release a 57 puntos, el Sprint Backlog 5, la estimación, el burndown, R-05, R-10, las actas de los Sprints 3 a 5 y las decisiones registradas; en Jira se agregan RIG-89 y RIG-90 y RIG-76 pasa al Product Backlog. | 05, 06, 07, 08, 11 |
 | 22/11/2026 | 9fb5155 | Se reemplazan los Working Agreements por 10 acuerdos verificables y se agrega el acta de acuerdos del 18/11/2026 con el puño de cinco; el commit lo firman Marco López Quesada y Joseph Salazar Araya. | 10, 11 |
 | 26/11/2026 | 138f559 | La entrega y defensa del Expediente pasa al 02/12/2026 en el ciclo de vida, el plan temporal, los hitos, la escala de impacto de riesgos y el plan de comunicación; se registra la decisión. | 04, 07, 08, 10, 11 |
+| 02/12/2026 | este commit | El costo del equipo se recalcula con los cinco roles del Scrum Team (120 h por Sprint; total del release ₡2.315.940); se actualizan el Lean Canvas y el costo de CR-02. | 02, 07, 11 |
 
 #### Decisiones registradas
 
@@ -1256,6 +1261,7 @@ registra esta acta.
 | 20/11/2026 | CR-02 diferida al release 2 (HU-14). | No hay capacidad en el release y hay que definir cómo proteger la cédula en el archivo. | Marco López Quesada (Product Owner), por consulta |
 | 20/11/2026 | CR-03 rechazada. | La conexión directa con Trazar-Agro está fuera del alcance. | Marco López Quesada (Product Owner), por consulta |
 | 26/11/2026 | La entrega y defensa del Expediente pasa del 25/11/2026 al 02/12/2026. | Nueva fecha definida por los profesores del curso; cae dentro del Sprint 4, por lo que el plan del release no cambia. | Profesores del curso |
+| 02/12/2026 | El costo del equipo se calcula con los cinco roles del Scrum Team. | El costo debe reflejar lo que valdría el equipo completo en un proyecto real. | Scrum Team |
 
 ### Registro de Solicitudes de Cambio
 
@@ -1280,11 +1286,11 @@ registra esta acta.
 | ID | Fecha | Solicitante | Descripción | Impacto | Decisión | Justificación | Responsable | Jira |
 |---|---|---|---|---|---|---|---|---|
 | CR-01 | 20/11/2026 | Productor invitado a la Sprint Review 3 (rol simulado por el equipo) | Avisar cuando la fotografía tiene poca luz o está desenfocada antes de leer el arete, para tomarla de nuevo. | **Alcance:** nueva HU-13 (2 puntos); HU-06c (3 puntos) sale del release, que queda en 57 puntos.<br>**Tiempo:** sin Sprint adicional; el Sprint 5 queda en 12 puntos.<br>**Costo:** USD 0 en servicios; las horas del equipo no cambian (5 Sprints).<br>**Riesgo:** baja R-01; al salir HU-06c baja R-10. | **Aprobada** el 20/11/2026 · entra al **Sprint 5**; HU-06c vuelve al Product Backlog (release 2). | Atiende una falla observada en la Review del Sprint 3. No entra al Sprint 4 para no poner en riesgo su Sprint Goal; en el Sprint 5 se cambia por HU-06c, la historia de prioridad Baja, para no superar 13 puntos. | Marco López Quesada (Product Owner) decide; Developer 2 desarrolla | RIG-89 (HU-13), RIG-76 (HU-06c) |
-| CR-02 | 10/11/2026 | Cooperativa de productores, por correo | Exportar a PDF la lista de animales de un propietario para presentarla en la cooperativa. | **Alcance:** nueva HU-14 (5 puntos).<br>**Tiempo:** no cabe en los Sprints 4 (13 puntos) y 5 (12 puntos); entrar exigiría sacar historias de mayor prioridad o un sexto Sprint.<br>**Costo:** unas 20 horas del equipo (≈ ₡70.180).<br>**Riesgo:** sube R-07, porque la cédula sale de la plataforma en un archivo. | **Diferida al release 2** el 20/11/2026. | No es parte del Product Goal del release y no hay capacidad sin sacar historias de mayor valor; antes hay que definir cómo enmascarar la cédula en el archivo. | Marco López Quesada (Product Owner) | RIG-90 (HU-14) |
+| CR-02 | 10/11/2026 | Cooperativa de productores, por correo | Exportar a PDF la lista de animales de un propietario para presentarla en la cooperativa. | **Alcance:** nueva HU-14 (5 puntos).<br>**Tiempo:** no cabe en los Sprints 4 (13 puntos) y 5 (12 puntos); entrar exigiría sacar historias de mayor prioridad o un sexto Sprint.<br>**Costo:** unas 50 horas del equipo (≈ ₡175.450).<br>**Riesgo:** sube R-07, porque la cédula sale de la plataforma en un archivo. | **Diferida al release 2** el 20/11/2026. | No es parte del Product Goal del release y no hay capacidad sin sacar historias de mayor valor; antes hay que definir cómo enmascarar la cédula en el archivo. | Marco López Quesada (Product Owner) | RIG-90 (HU-14) |
 | CR-03 | 20/11/2026 | Productor invitado a la Sprint Review 3 (rol simulado por el equipo) | Registrar el animal en Trazar-Agro/SENASA directamente desde la plataforma. | **Alcance:** contradice la declaración de alcance (Sección 06).<br>**Tiempo:** 13 puntos o más, al menos un Sprint adicional; no hay un servicio público conocido para integrarse.<br>**Costo:** no estimable.<br>**Riesgo:** alto; regulatorio (R-08) y de duplicar o alterar el registro oficial. | **Rechazada** el 20/11/2026. | El producto complementa el registro oficial sin sustituirlo; HU-12 ya guarda el arete como referencia. Se le explicó al productor en la misma Review. | Marco López Quesada (Product Owner) | — (no entra al Product Backlog) |
 
-El costo en horas de CR-02 se calcula con la velocidad inicial: 48 horas por Sprint ÷ 12 puntos
-= 4 horas por punto; 5 puntos × 4 h × ₡3.509 (Sección 07).
+El costo en horas de CR-02 se calcula con la velocidad inicial: 120 horas por Sprint ÷ 12
+puntos = 10 horas por punto; 5 puntos × 10 h × ₡3.509 (Sección 07).
 
 ### Actas de Sprint Review y Sprint Retrospective
 
