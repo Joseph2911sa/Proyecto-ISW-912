@@ -10,7 +10,7 @@ Universidad Técnica Nacional · Sede Regional de San Carlos · II Cuatrimestre 
 
 **Profesores:** Yesenia Calvo Araya · Deiver Cubero Molina
 
-**Versión del expediente:** 2.0 · noviembre de 2026
+**Versión del expediente:** 3.0 · diciembre de 2026
 
 ### Definición del Scrum Team
 
@@ -90,6 +90,17 @@ que agilice el registro mediante fotografía.
   fase.
 - Soporte completamente offline; se asume conectividad intermitente, no ausencia total de
   red.
+- Inicio de sesión y gestión de usuarios.
+
+#### Hitos, presupuesto y criterios de éxito
+
+| Elemento | Detalle |
+|---|---|
+| Hitos | Inicio del Sprint 1 (12/10/2026); entrega y defensa del Expediente (02/12/2026); cierre del release en la Sprint Review del Sprint 5 (18/12/2026) |
+| Presupuesto | ₡2.315.940 como valoración del esfuerzo del Scrum Team, con 10 % de reserva; servicios en planes gratuitos (USD 0). Detalle en la Sección 07 |
+| Criterios de éxito | Las historias del release cumplen la Definition of Done y el Product Owner las acepta; el OCR lee al menos el 70 % de los aretes legibles; la sugerencia acierta al menos el 60 % por especie; un productor registra un animal sin ayuda en menos de 5 minutos (Sección 09) |
+| Riesgos principales | Capacidad del equipo (R-05) y precisión del OCR y de la IA (R-01 y R-02). Detalle en la Sección 08 |
+| Aprobación | Marco López Quesada (Product Owner) y Joseph Salazar Araya (Scrum Master) |
 
 ### Product Goal
 
@@ -863,8 +874,9 @@ prioridad del release (contingencia de R-05); HU-06c ya salió del release por C
 | Fin del Sprint 4 (04/12/2026) | 12 | 12 |
 | Fin del Sprint 5 (18/12/2026) | 0 | 0 |
 
-Al cierre de cada Sprint se agrega una columna con los puntos pendientes reales. Si superan
-los del plan, se aplica la contingencia de R-05.
+Los puntos pendientes reales se toman de las actas de cada Sprint (Sección 11); los de los
+Sprints 4 y 5 corresponden a la simulación del cierre del release según el plan. Si los
+reales superan los del plan, se aplica la contingencia de R-05.
 
 ### Costos
 
@@ -887,6 +899,10 @@ si se excede la cuota.
 El costo valora el trabajo del Scrum Team completo, como si cada uno de sus cinco roles lo
 cubriera una persona con la dedicación indicada. Es una valoración económica del esfuerzo,
 no un desembolso: los servicios usan planes gratuitos.
+
+La planificación de la capacidad y de la velocidad usa la disponibilidad real de los dos
+estudiantes que cubren esos roles (Sección 02 y R-05); el costo, en cambio, valora al equipo
+completo como referencia de un proyecto real.
 
 #### Servicios
 
@@ -1241,6 +1257,7 @@ registra esta acta.
 | 22/11/2026 | 9fb5155 | Se reemplazan los Working Agreements por 10 acuerdos verificables y se agrega el acta de acuerdos del 18/11/2026 con el puño de cinco; el commit lo firman Marco López Quesada y Joseph Salazar Araya. | 10, 11 |
 | 26/11/2026 | 138f559 | La entrega y defensa del Expediente pasa al 02/12/2026 en el ciclo de vida, el plan temporal, los hitos, la escala de impacto de riesgos y el plan de comunicación; se registra la decisión. | 04, 07, 08, 10, 11 |
 | 02/12/2026 | dbd1d76 | El costo del equipo se recalcula con los cinco roles del Scrum Team (120 h por Sprint; total del release ₡2.315.940); se actualizan el Lean Canvas y el costo de CR-02. | 02, 07, 11 |
+| 02/12/2026 | este commit | Se completan el Acta de Inicio (hitos, presupuesto, criterios de éxito y aprobación) y la Preparación de la demostración; se separan capacidad y costo, se aclara el origen de los puntos reales del burndown, se marcan como simulación las actas de los Sprints 4 y 5 y se actualiza la versión a 3.0. | 00, 01, 07, 11 |
 
 #### Decisiones registradas
 
@@ -1384,7 +1401,7 @@ etiqueta `mejora`.
 | 1 | Incluir en la prueba M-02 fotografías con poca luz y con el animal en movimiento. | Developer 2 | 24/11/2026 | RIG-63 registra los resultados por especie y por condición de luz. | RIG-85 |
 | 2 | Agendar la reunión con el médico veterinario de M-05 en la primera semana del Sprint 4. | Marco López Quesada (Product Owner) | 27/11/2026 | Los datos de salud y reproducción quedan definidos en RIG-66 antes del Sprint Planning 5 (07/12/2026). | RIG-86 |
 
-#### Sprint 4 (23/11/2026 al 04/12/2026)
+#### Sprint 4 (23/11/2026 al 04/12/2026) · simulación según el plan
 
 **Acta de Sprint Review**
 
@@ -1411,7 +1428,7 @@ etiqueta `mejora`.
 | 1 | Confirmar desde el inicio del Sprint 5 a los 3 productores, reales o simulados, de la prueba de usabilidad 2 (M-07). | Marco López Quesada (Product Owner) | 09/12/2026 | Los 3 productores y la fecha de la prueba quedan en RIG-68. | RIG-87 |
 | 2 | Desglosar HU-10 en el Sprint Planning 5 en tareas de un día o menos y estimar aparte las que dependen del servicio de IA. | Developer 2 | 07/12/2026 | Las tareas de HU-10 tienen ese desglose antes de iniciar el Sprint 5. | RIG-88 |
 
-#### Sprint 5 (07/12/2026 al 18/12/2026)
+#### Sprint 5 (07/12/2026 al 18/12/2026) · simulación según el plan
 
 **Acta de Sprint Review**
 
@@ -1501,6 +1518,27 @@ erDiagram
 ```
 
 ### Preparación de la demostración
+
+La demostración del incremento final se hace en la Sprint Review del Sprint 5 (18/12/2026,
+1 hora), la facilita el Product Owner y se invita a un productor (rol simulado por el
+equipo). Solo se muestran historias que cumplen la Definition of Done.
+
+| # | Momento | Qué se muestra | Historias | Tiempo |
+|---|---|---|---|---|
+| 1 | Apertura | Product Goal y estado del release | — | 5 min |
+| 2 | Propietario | Registro de un propietario por cédula ficticia, con el aviso de consentimiento | HU-01 | 5 min |
+| 3 | Animal | Registro guiado de un animal, código único, ficha y fotografía opcional | HU-02, HU-03, HU-04, HU-07, HU-11 | 10 min |
+| 4 | Módulo de IA | Aviso de foto con poca luz, lectura del arete, sugerencia de raza y color/patrón y corrección manual | HU-08, HU-09a, HU-09b, HU-10, HU-13 | 15 min |
+| 5 | Ficha y registro oficial | Peso y salud, animales del propietario y arete como referencia del registro oficial | HU-05, HU-06a, HU-06b, HU-12 | 10 min |
+| 6 | Retroalimentación | Comentarios del productor y próximos pasos (release 2: HU-06c y HU-14) | — | 15 min |
+
+| Preparación | Detalle | Responsable | Fecha |
+|---|---|---|---|
+| Ambiente | Versión final desplegada en Vercel y verificada en Chrome de escritorio y Chrome para Android (criterio 4 de la DoD) | Developer 1 | 17/12/2026 |
+| Datos de prueba | Dos propietarios con cédulas ficticias (una física y una jurídica) y animales de tres especies (M-08) | Developer 1 | 17/12/2026 |
+| Fotografías | Fotos con arete legible, una con poca luz, un animal de raza definida y uno cruzado | Developer 2 | 17/12/2026 |
+| Plan B | Si el OCR o la IA no responden: ingreso manual (criterio 2 de HU-08) y proveedor alterno (M-03) | Developer 2 | 17/12/2026 |
+| Ensayo | Recorrido completo del guion con tiempos | Joseph Salazar Araya (Scrum Master) | 17/12/2026 |
 
 ---
 
